@@ -1,0 +1,163 @@
+
+Practical 9a
+Aim: Find ratios using fuzzy logic.
+Code:
+print("Renuka Yemul 2323")   
+high = [0.9, 0.7, 0.5, 0.3]
+low = [0.1, 0.3, 0.5, 0.7]
+
+total_high = sum(high)
+total_low = sum(low)
+ 
+ratio = total_high / total_low
+ 
+print("Total High Membership:", total_high)
+print("Total Low Membership:", total_low)
+ 
+print("Ratio:", ratio, ": 1")
+ 
+!pip install fuzzywuzzy
+ 
+from fuzzywuzzy import fuzz
+ 
+str1 = "Python Programming"
+str2 = "Python Program"
+ 
+result = fuzz.ratio(str1, str2)
+ 
+print("String 1:", str1)
+print("String 2:", str2)
+ 
+print("Similarity Ratio:", result)
+ 
+from fuzzywuzzy import fuzz
+ 
+str1 = "Python Data Science"
+str2 = "Data Science Python"
+ 
+print("Ratio:", fuzz.ratio(str1, str2))
+ 
+print("Partial Ratio:",
+      fuzz.partial_ratio(str1, str2))
+ 
+print("Token Sort Ratio:",
+      fuzz.token_sort_ratio(str1, str2))
+ 
+print("Token Set Ratio:",
+      fuzz.token_set_ratio(str1, str2))
+
+..................................................................................................
+Output:
+Renuka Yemul 2323 
+Total High Membership: 2.4
+Total Low Membership: 1.5999999999999999
+Ratio: 1.5 : 1
+ 
+Collecting fuzzywuzzy
+  Downloading fuzzywuzzy-0.18.0-py2.py3-none-any.whl.metadata (4.9 kB)
+Downloading fuzzywuzzy-0.18.0-py2.py3-none-any.whl (18 kB)
+Installing collected packages: fuzzywuzzy
+Successfully installed fuzzywuzzy-0.18.0
+ 
+String 1: Python Programming
+String 2: Python Program
+Similarity Ratio: 88
+ 
+Ratio: 63
+Partial Ratio: 63
+Token Sort Ratio: 100
+Token Set Ratio: 100
+
+
+..................................................................................................
+Practical 9b
+Aim: Implementation of Simple genetic algorithm.
+Code:
+import random
+population = ['00101', '01010', '01100', '10000']
+def fitness(chromosome):
+    x = int(chromosome, 2)
+    return x * x
+print("Renuka Yemul 2323")  
+print("Initial Population:")
+for p in population:
+    print(p, "Fitness:", fitness(p))
+population.sort(key=fitness, reverse=True)
+parent1 = population[0]
+parent2 = population[1] 
+print("\nSelected Parents:")
+print(parent1)
+print(parent2
+point = 2
+child1 = parent1[:point] + parent2[point:]
+child2 = parent2[:point] + parent1[point:]
+print("\nAfter Crossover:")
+print(child1)
+print(child2)
+child1 = list(child1)
+child1[0] = '1' if child1[0] == '0' else '0'
+child1 = ''.join(child1 
+print("\nAfter Mutation:")
+print(child1)
+print("Final Fitness:", fitness(child1))
+..................................................................................................
+Output:
+Renuka Yemul 2323 
+Initial Population:
+00101 Fitness: 25
+01010 Fitness: 100
+01100 Fitness: 144
+10000 Fitness: 256
+ 
+Selected Parents:
+10000
+01100
+ 
+After Crossover:
+10100
+01000
+ 
+After Mutation:
+00100
+Final Fitness: 16
+                 
+..................................................................................................                 
+#Practical 9c
+#Aim: Solve Tipping problem using fuzzy logic.
+#Code:
+!pip install scikit-fuzzy
+ 
+import numpy as np
+import skfuzzy as fuzz
+from skfuzzy import control as ctrlfood ctrl.Antecedent(np.arange(0, 11, 1), 'food')
+service = ctrl.Antecedent(np.arange(0, 11, 1), 'service')
+tip = ctrl.Consequent(np.arange(0, 26, 1), 'tip')
+food['poor'] = fuzz.trimf(food.universe, [0, 0, 5])
+food['good'] = fuzz.trimf(food.universe, [0, 5, 10])
+food['excellent'] = fuzz.trimf(food.universe, [5, 10, 10])
+service['poor'] = fuzz.trimf(service.universe, [0, 0, 5])
+service['good'] = fuzz.trimf(service.universe, [0, 5, 10])
+service['excellent'] = fuzz.trimf(service.universe, [5, 10, 10])
+ 
+tip['low'] = fuzz.trimf(tip.universe, [0, 0, 13])
+tip['medium'] = fuzz.trimf(tip.universe, [0, 13, 25])
+tip['high'] = fuzz.trimf(tip.universe, [13, 25, 25])
+rule1 = ctrl.Rule(food['poor'] | service['poor'], tip['low'])
+rule2 = ctrl.Rule(service['good'], tip['medium'])
+rule3 = ctrl.Rule(food['excellent'] | service['excellent'], tip['high'])
+ 
+tipping_ctrl = ctrl.ControlSystem([rule1, rule2, rule3])
+tipping = ctrl.ControlSystemSimulation(tipping_ctrl)
+
+tipping.input['food'] = 8
+tipping.input['service'] = 9
+
+tipping.compute()
+print("Renuka Yemul 2323")   
+print("Food Quality:", 8)
+print("Service Quality:", 9)
+print("Recommended Tip:", round(tipping.output['tip'], 2), "%")
+..................................................................................................
+#Output:
+#Successfully installed scikit-fuzzy-0.5.0
+
