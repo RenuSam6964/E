@@ -1,0 +1,142 @@
+		Practical 1a
+Aim: Design a simple linear neural network model (Consider one input, one output and also add bias).
+Network diagram:
+ 
+Code:
+print("Renuka Yemul 2323")
+print("Enter the Number of Inputs : ")
+n = int(input())
+x = []
+for i in range (0,n):
+  print("Input :",(i+1))
+  ele1 = float(input())
+  x.append(ele1)
+print("Number of Inputs:",n)
+print("Inputs :",x)
+ 
+w = []
+for i in range (0,n):
+  print("Weight :",(i+1))
+  ele2 = float(input())
+  w.append(ele2)
+print("Weights :",w)
+ 
+print("Enter the bias value :" )
+b = float(input())
+print("Bias Value :",b)
+ 
+temp = []
+for i in range (0,n):
+  ele3 = x[i] * w[i]
+  temp.append(ele3)
+print(temp)
+yin = round(sum(temp),3) + b
+print("Net Input :",yin) 
+print ("Binary Activation")
+if yin > 0 :
+  y1 = 1
+else :
+  y1 = 0
+print(y1) 
+..................................................................................................
+Output:
+Renuka Yemul 2323
+Enter the Number of Inputs :
+2
+Input : 1
+0.2
+Input : 2
+0.6
+Number of Inputs: 2
+Inputs : [0.2, 0.6]
+ 
+Weight : 1
+0.3
+Weight : 2
+0.7
+Weights : [0.3, 0.7]
+ 
+Enter the bias value :
+0.45
+Bias Value : 0.45
+ 
+[0.06, 0.42]
+Net Input : 0.9299999999999999
+ 
+Binary Activation
+1
+
+------------------------------------------------------------------------------------------------------------
+Practical 1b
+Aim: Calculate the output of neural net using both binary and bipolar sigmoidal function.
+Network diagram:
+ 
+Code:
+print("Renuka Yemul 2323")
+print("Enter the Number of Inputs : ")
+n = int(input())
+x = []
+for i in range (0,n):
+  print("Input :",(i+1))
+  ele1 = float(input())
+  x.append(ele1)
+print("Number of Inputs:",n)
+print("Inputs :",x)
+ 
+w = []
+for i in range (0,n):
+  print("Weight :",(i+1))
+  ele2 = float(input())
+  w.append(ele2)
+print("Weights :",w)
+ 
+temp = []
+for i in range (0,n):
+  ele3 = x[i] * w[i]
+  temp.append(ele3)
+print(temp)
+yin = round(sum(temp),3)
+print("Net Input :",yin)
+ 
+print ("Binary Activation")
+if yin > 0 :
+  y1 = 1
+else :
+  y1 = 0
+print(y1)
+print ("Bipolar Activation")
+if yin > 0 :
+  y2 = 1
+else :
+  y2 = -1
+print(y2)
+------------------------------------------------------------------------------------------------------------
+Output:
+Renuka Yemul 2323
+Enter the Number of Inputs :
+3
+Input : 1
+0.3
+Input : 2
+0.5
+Input : 3
+0.6
+Number of Inputs: 3
+Inputs : [0.3, 0.5, 0.6]
+ 
+Weight : 1
+0.2
+Weight : 2
+0.1
+Weight : 3
+-0.3
+Weights : [0.2, 0.1, -0.3]
+ 
+[0.06, 0.05, -0.18]
+Net Input : -0.07
+ 
+Binary Activation
+0
+Bipolar Activation
+-1
+
