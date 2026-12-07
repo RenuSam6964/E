@@ -1,0 +1,114 @@
+Practical 2a
+Aim: Generate AND/NOT function using McCulloch-Pitts neural net.
+Code:
+print("Renuka Yemul 2323")
+print("Enter the Number of Inputs :")
+n = int(input())
+print("Number of Inputs :",n)
+ 
+w1 = 1
+w2 = 1 
+x1 = []
+x2 = []
+ 
+for i in range(0,n):
+  e1 = int(input("Iput x1="))
+  x1.append(e1)
+  e2 = int(input("Iput x2="))
+  x2.append(e2)
+print("Inputs x1 :",x1)
+print("Inputs x2 :",x2)
+ 
+p = x1 * w1
+m = x2 * w2
+ 
+yin1 = [] 
+for i in range (0,n):
+  e3 = p[i] + m[i]
+  yin1.append(e3)
+print("net input yin =",yin1)
+ 
+yin2 = []
+ 
+for i in range (0,n):
+  e4 = p[i] - m[i]
+  yin2.append(e4)
+print("net input yin =",yin2)
+ 
+y = []
+ 
+for i in range(0,n):
+  if yin2[i] >=1:
+    e5 = 1
+    y.append(e5)
+  else :
+    e5 = 0
+    y.append(e5)
+print("output y :",y)
+------------------------------------------------------------------------------------------------------------
+Output:
+Renuka Yemul 2323 
+Enter the Number of Inputs :
+4
+Number of Inputs : 4
+ 
+Iput x1=1
+Iput x2=1
+Iput x1=1
+Iput x2=0
+Iput x1=0
+Iput x2=1
+Iput x1=0
+Iput x2=0
+Inputs x1 : [1, 1, 0, 0]
+Inputs x2 : [1, 0, 1, 0]
+ 
+net input yin = [2, 1, 1, 0]
+ 
+net input yin = [0, 1, -1, 0]
+ 
+output y : [0, 1, 0, 0]
+------------------------------------------------------------------------------------------------------------
+Practical 2b
+Aim: Generate XOR function using McCulloch-Pitts neural net.
+Code:
+# McCulloch-Pitts neuron: fires (output 1) when the net input >= threshold
+def mp_neuron(x1, x2, w1, w2, theta):
+    yin = x1 * w1 + x2 * w2
+    return 1 if yin >= theta else 0
+ 
+# Inputs (all four combinations)
+x1 = [0, 0, 1, 1]
+x2 = [0, 1, 0, 1] 
+print("Inputs x1 :", x1)
+print("Inputs x2 :", x2)
+print("Renuka Yemul 2323") 
+# XOR = (x1 AND NOT x2) OR (NOT x1 AND x2)  -> needs two layers
+# Hidden neuron Z1 : x1 AND NOT x2   (w1 = 1,  w2 = -1, threshold = 1)
+# Hidden neuron Z2 : NOT x1 AND x2   (w1 = -1, w2 = 1,  threshold = 1)
+z1 = [mp_neuron(a, b, 1, -1, 1) for a, b in zip(x1, x2)]
+z2 = [mp_neuron(a, b, -1, 1, 1) for a, b in zip(x1, x2)]
+print("\nHidden layer Z1 :", z1)
+print("Hidden layer Z2 :", z2)
+ 
+# Output neuron Y : Z1 OR Z2   (v1 = 1, v2 = 1, threshold = 1)
+y = [mp_neuron(a, b, 1, 1, 1) for a, b in zip(z1, z2)]
+print("\nOutput y (XOR) :", y)
+ 
+print("\n x1 x2 | y")
+for a, b, out in zip(x1, x2, y):
+    print(f"  {a}  {b} | {out}")
+Output:
+Renuka Yemul 2323  Inputs x1 : [0, 0, 1, 1]
+Inputs x2 : [0, 1, 0, 1]
+ 
+Hidden layer Z1 : [0, 0, 1, 0]
+Hidden layer Z2 : [0, 1, 0, 0]
+ 
+Output y (XOR) : [0, 1, 1, 0]
+ 
+ x1 x2 | y
+  0  0 | 0
+  0  1 | 1
+  1  0 | 1
+  1  1 | 0
