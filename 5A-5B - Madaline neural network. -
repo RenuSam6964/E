@@ -1,0 +1,229 @@
+
+Practical 5a
+Aim: Implementation of Madaline neural network.
+Code:
+import numpy as np
+#input and target (OR)
+print("Renuka Yemul 2323")  
+X=np.array([
+    [0,0],
+    [0,1],
+    [1,0],
+    [1,1]
+])
+y=np.array([-1,1,1,1]) #OR logic gate using -1 and 1
+ 
+epochs = 20
+learning_rate= 0.1
+n_samples,n_features=X.shape
+ 
+#2 Adaline units in hidden layer
+w1=np.random.randn(n_features)
+b1=np.random.randn()
+w2=np.random.randn(n_features)
+b2=np.random.randn()
+ 
+#output layer weights
+v=np.array([1,1]) #usually fixed to 1 for madaline rule 1
+ 
+for epoch in range(epochs):
+  print(f"Epoch {epoch+1}")
+  for xi,target in zip(X,y):
+    # hidden layer outputs
+    z1=np.dot(xi,w1)+b1
+    z2=np.dot(xi,w2)+b2
+    a1= 1 if z1 >= 0 else -1
+    a2= 1 if z2 >= 0 else -1
+ 
+    #ouput layer
+    output = np.sign(np.dot(v,[a1,a2]))
+ 
+    #if output is incorrect , adjust the adaline whose output contribute most
+    if output !=target:
+      if a1 != target:
+        error = target - a1
+        w1 += learning_rate * error * xi
+        b1 += learning_rate * error
+      elif a2 != target:
+        error = target - a2
+        w2 += learning_rate * error * xi
+        b2 += learning_rate * error
+ 
+  #optionally displays weight
+  print(f"w1: {w1}, w2: {w2}, b1: {b1}, b2: {b2}")
+  print("_" * 30)
+ 
+#prediction function
+def predict(xi):
+  z1=np.dot(xi,w1)+b1
+  z2=np.dot(xi,w2)+b2
+  a1= 1 if z1 >= 0 else -1
+  a2= 1 if z2 >= 0 else -1
+  return np.sign(np.dot(v,[a1,a2]))
+#test prediction
+print("\nFinal Prediction")
+for xi in X:
+  print(f"Input: {xi} =>  Output: {predict(xi)}")
+Output:
+Renuka Yemul 2323
+Epoch 1
+w1: [-1.80026975  0.90068604], w2: [1.08107159 1.2228499 ], b1: 0.13815266076942467, b2: 0.3015831166365533
+______________________________
+Epoch 2
+w1: [-1.40026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 3
+w1: [-1.20026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 4
+w1: [-1.00026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 5
+w1: [-0.80026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 6
+w1: [-0.60026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 7
+w1: [-0.40026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 8
+w1: [-0.20026975  1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 9
+w1: [-2.69752545e-04  1.10068604e+00], w2: [1.08107159 1.2228499 ], b1: 0.3381526607694247, b2: 0.3015831166365533
+______________________________
+Epoch 10
+w1: [-2.69752545e-04  1.10068604e+00], w2: [1.08107159 1.2228499 ], b1: 0.13815266076942467, b2: 0.3015831166365533
+______________________________
+Epoch 11
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: 0.13815266076942467, b2: 0.3015831166365533
+______________________________
+Epoch 12
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: 0.3015831166365533
+______________________________
+Epoch 13
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: 0.10158311663655328
+______________________________
+Epoch 14
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 15
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 16
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 17
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 18
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 19
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+Epoch 20
+w1: [0.19973025 1.10068604], w2: [1.08107159 1.2228499 ], b1: -0.06184733923057534, b2: -0.09841688336344673
+______________________________
+ 
+Final Prediction
+Input: [0 0] =>  Output: -1
+Input: [0 1] =>  Output: 1
+Input: [1 0] =>  Output: 1
+Input: [1 1] =>  Output: 1
+....................................................................................................................................................................................................
+Practical 5b
+Aim: Implementation of Back Propagation Neural Network with XOR.
+Code:
+import numpy as np
+print("Renuka Yemul 2323")  
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+ 
+def sigmoid_derivative(x):
+    return x * (1 - x)
+ 
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+y = np.array([[0], [1], [1], [0]])
+print("Input Data:")
+print(X)
+print("Target Output:")
+print(y)
+ 
+np.random.seed(42)
+input_neurons = 2
+hidden_neurons = 2
+output_neurons = 1
+learning_rate = 0.5
+epochs = 10000
+# Random weights and biases
+W1 = np.random.uniform(size=(input_neurons, hidden_neurons))
+b1 = np.random.uniform(size=(1, hidden_neurons))
+W2 = np.random.uniform(size=(hidden_neurons, output_neurons))
+b2 = np.random.uniform(size=(1, output_neurons))
+
+for epoch in range(epochs):
+    
+    hidden_input = np.dot(X, W1) + b1
+    hidden_output = sigmoid(hidden_input)
+ 
+    final_input = np.dot(hidden_output, W2) + b2
+    final_output = sigmoid(final_input)
+ 
+    error = y - final_output
+ 
+    d_output = error * sigmoid_derivative(final_output)
+    d_hidden = d_output.dot(W2.T) * sigmoid_derivative(hidden_output)
+ 
+    W2 += hidden_output.T.dot(d_output) * learning_rate
+    b2 += np.sum(d_output, axis=0, keepdims=True) * learning_rate
+ 
+    W1 += X.T.dot(d_hidden) * learning_rate
+    b1 += np.sum(d_hidden, axis=0, keepdims=True) * learning_rate
+ 
+   
+    if epoch % 1000 == 0:
+        loss = np.mean(np.square(error))
+        print(f"Epoch {epoch}, Loss: {loss:.4f}")
+ 
+
+print("\nFinal Predictions:")
+for xi in X:
+    hidden_output = sigmoid(np.dot(xi, W1) + b1)
+    final_output = sigmoid(np.dot(hidden_output, W2) + b2)
+    print(f"Input: {xi} => Predicted: {np.round(final_output[0], 2)}")
+Output:
+Renuka Yemul 2323
+Input Data:
+[[0 0]
+ [0 1]
+ [1 0]
+ [1 1]]
+Target Output:
+[[0]
+ [1]
+ [1]
+ [0]]
+ 
+Epoch 0, Loss: 0.3247
+Epoch 1000, Loss: 0.0126
+Epoch 2000, Loss: 0.0025
+Epoch 3000, Loss: 0.0013
+Epoch 4000, Loss: 0.0009
+Epoch 5000, Loss: 0.0007
+Epoch 6000, Loss: 0.0005
+Epoch 7000, Loss: 0.0004
+Epoch 8000, Loss: 0.0004
+Epoch 9000, Loss: 0.0003
+ 
+Final Predictions:
+Input: [0 0] => Predicted: [0.02]
+Input: [0 1] => Predicted: [0.98]
+Input: [1 0] => Predicted: [0.98]
+Input: [1 1] => Predicted: [0.02]
