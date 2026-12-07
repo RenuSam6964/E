@@ -1,0 +1,159 @@
+Practical 4a
+Aim: Implementation of Perceptron neural network.
+Code:
+#perceptron to learn AND logic gate
+print("Renuka Yemul 2323") 
+def step_function(x):
+  return 1 if x >= 0 else 0
+ 
+def train_perceptron(inputs, labels,lr=0.1,epochs=4):
+  weights = [0,0]           #initialaize weights to 0
+  bias = 0                  #initialaize bias to 0
+ 
+  for epoch in range(epochs):
+    print(f"Epoch {epoch+1}")
+    for i in range(len(inputs)):
+      x1,x2=inputs[i]
+      y = labels[i]
+ 
+      #weighted sum
+      linear_output = x1*weights[0] + x2*weights[1] + bias
+      prediction = step_function(linear_output)
+ 
+      #Perceptronn Rule
+      error = y - prediction
+      weights[0] += lr * error * x1
+      weights[1] += lr * error * x2
+      bias += lr * error
+ 
+      print(f"Input: {x1}, {x2}, Predicted Output: {prediction}| Target: {y} | Weights: {weights} |Bias: {bias} ")
+  return weights,bias
+ 
+def predict(x1,x2,weights,bias):
+  output=weights[0]*x1 + weights[1]*x2 + bias
+  return step_function(output)
+ 
+#Dataset for AND Gate
+inputs=[(0,0),(0,1),(1,0),(1,1)]
+labels=[0,0,0,1]
+ 
+#Train the perceptron
+weights,bias=train_perceptron(inputs,labels)
+ 
+#Test
+print("\nTesting the perceptron")
+for x1,x2 in inputs:
+  print(f"Input: {x1}, {x2} => Predicted Output: {predict(x1,x2,weights,bias)}")
+Output:
+Renuka Yemul 2323
+Epoch 1
+Input: 0, 0, Predicted Output: 1| Target: 0 | Weights: [0.0, 0.0] |Bias: -0.1
+Input: 0, 1, Predicted Output: 0| Target: 0 | Weights: [0.0, 0.0] |Bias: -0.1
+Input: 1, 0, Predicted Output: 0| Target: 0 | Weights: [0.0, 0.0] |Bias: -0.1
+Input: 1, 1, Predicted Output: 0| Target: 1 | Weights: [0.1, 0.1] |Bias: 0.0
+Epoch 2
+Input: 0, 0, Predicted Output: 1| Target: 0 | Weights: [0.1, 0.1] |Bias: -0.1
+Input: 0, 1, Predicted Output: 1| Target: 0 | Weights: [0.1, 0.0] |Bias: -0.2
+Input: 1, 0, Predicted Output: 0| Target: 0 | Weights: [0.1, 0.0] |Bias: -0.2
+Input: 1, 1, Predicted Output: 0| Target: 1 | Weights: [0.2, 0.1] |Bias: -0.1
+Epoch 3
+Input: 0, 0, Predicted Output: 0| Target: 0 | Weights: [0.2, 0.1] |Bias: -0.1
+Input: 0, 1, Predicted Output: 1| Target: 0 | Weights: [0.2, 0.0] |Bias: -0.2
+Input: 1, 0, Predicted Output: 1| Target: 0 | Weights: [0.1, 0.0] |Bias: -0.30000000000000004
+Input: 1, 1, Predicted Output: 0| Target: 1 | Weights: [0.2, 0.1] |Bias: -0.20000000000000004
+Epoch 4
+Input: 0, 0, Predicted Output: 0| Target: 0 | Weights: [0.2, 0.1] |Bias: -0.20000000000000004
+Input: 0, 1, Predicted Output: 0| Target: 0 | Weights: [0.2, 0.1] |Bias: -0.20000000000000004
+Input: 1, 0, Predicted Output: 0| Target: 0 | Weights: [0.2, 0.1] |Bias: -0.20000000000000004
+Input: 1, 1, Predicted Output: 1| Target: 1 | Weights: [0.2, 0.1] |Bias: -0.20000000000000004
+ 
+Testing the perceptron
+Input: 0, 0 => Predicted Output: 0
+Input: 0, 1 => Predicted Output: 0
+Input: 1, 0 => Predicted Output: 0
+Input: 1, 1 => Predicted Output: 1
+Practical 4b
+------------------------------------------------------------------------------
+Aim: Implementation of Adaline neural network.
+Code:
+import numpy as np
+import matplotlib.pyplot as plt
+print("Renuka Yemul")  
+#input and target output (OR gate)
+ 
+X=np.array([
+    [0,0],
+    [0,1],
+    [1,0],
+    [1,1]
+])
+y=np.array([-1,1,1,1]) #OR logic gate using -1 and 1
+ 
+epochs = 20
+learning_rate=0.1
+n_samples,n_features=X.shape
+ 
+weights=np.zeros(n_features)
+bias=0
+losses=[]
+ 
+for epoch in range(epochs):
+  #Net input (linear combination)
+  net_input=np.dot(X,weights)+bias
+ 
+  #linear Activation (same as net input)
+  output=net_input
+ 
+  #error
+  errors=y-output
+ 
+  #weight update using gradient descent
+  weights += learning_rate * np.dot(X.T,errors)
+  bias += learning_rate * np.sum(errors)
+ 
+  #calculate loss (Mean squared error)
+  loss=np.mean(errors**2)
+  losses.append(loss)
+ 
+  print(f"Epoch {epoch+1}, Loss: {loss:.4f}")
+ 
+#Prediction
+ 
+def predict(X):
+  net_input=np.dot(X,weights) +bias
+  return np.where(net_input>=0,1,-1)
+ 
+predictions = predict(X)
+print("Predictions:",predictions)
+ 
+#plotting loss
+plt.plot(losses)
+plt.title("Adaline Training Loss")
+plt.xlabel("epochs")
+plt.ylabel("Mean squared error")
+plt.grid(True)
+plt.show()
+Output:
+Renuka Yemul 2323 
+Epoch 1, Loss: 1.0000
+Epoch 2, Loss: 0.5800
+Epoch 3, Loss: 0.4966
+Epoch 4, Loss: 0.4609
+Epoch 5, Loss: 0.4345
+Epoch 6, Loss: 0.4120
+Epoch 7, Loss: 0.3923
+Epoch 8, Loss: 0.3750
+Epoch 9, Loss: 0.3598
+Epoch 10, Loss: 0.3464
+Epoch 11, Loss: 0.3347
+Epoch 12, Loss: 0.3244
+Epoch 13, Loss: 0.3154
+Epoch 14, Loss: 0.3074
+Epoch 15, Loss: 0.3004
+Epoch 16, Loss: 0.2943
+Epoch 17, Loss: 0.2889
+Epoch 18, Loss: 0.2842
+Epoch 19, Loss: 0.2800
+Epoch 20, Loss: 0.2764
+Predictions: [-1  1  1  1]
+ 
