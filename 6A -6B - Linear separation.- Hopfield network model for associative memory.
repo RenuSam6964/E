@@ -1,0 +1,65 @@
+
+Practical 6a
+Aim: Write a program for Linear separation.
+Code:
+import matplotlib.pyplot as plt
+import numpy as np
+ 
+fig, ax = plt.subplots()
+xmin, xmax = -0.2, 1.4
+X = np.arange(xmin, xmax, 0.1)
+ax.scatter(0, 0, color="r")
+ax.scatter(0, 1, color="g")
+ax.scatter(1, 0, color="g")
+ax.scatter(1, 1, color="g")
+ax.set_xlim([xmin, xmax])
+ax.set_ylim([-0.1, 1.1])
+m = -1
+ax.plot(X, m * X + 0.6, label="decision boundary")
+plt.show()
+#plt.plot()
+Output:
+ ..................................................................................................
+Practical 6b
+Aim: Write a program for Hopfield network model for associative memory.
+Code:
+import numpy as np
+print("Renuka Yemul 2323")  
+
+pattern = np.array([1, -1, 1, -1])
+
+W = np.outer(pattern, pattern)
+ 
+np.fill_diagonal(W, 0)
+ 
+print("Weight Matrix:")
+print(W)
+ 
+input_pattern = np.array([1, -1, -1, -1])
+ 
+print("\nInput Pattern:")
+print(input_pattern)
+ 
+output = np.sign(np.dot(W, input_pattern))
+ 
+print("\nRecalled Pattern:")
+print(output)
+ 
+if np.array_equal(output, pattern):
+    print("Pattern successfully recalled!")
+else:
+    print("Pattern not recalled!")
+Output:
+Renuka Yemul 2323
+Weight Matrix:
+[[ 0 -1  1 -1]
+ [-1  0 -1  1]
+ [ 1 -1  0 -1]
+ [-1  1 -1  0]]
+ 
+Input Pattern:
+[ 1 -1 -1 -1]
+ 
+Recalled Pattern:
+[ 1 -1  1 -1]
+Pattern successfully recalled!
